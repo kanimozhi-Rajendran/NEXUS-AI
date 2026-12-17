@@ -1,0 +1,128 @@
+{
+  "industry_id": "banking",
+  "display_name": "Banking & Credit Risk",
+  "demo_tier": "sample",
+  "description": "Transaction volume, account segments, credit scores, loan exposure, and default analytics using synthetic records.",
+  "table_name": "ds_banking_sample",
+  "sample_file": "banking_transactions.csv",
+  "column_mappings": {
+    "transaction_id": {
+      "label": "Transaction ID",
+      "description": "Synthetic banking transaction identifier."
+    },
+    "transaction_date": {
+      "label": "Transaction Date",
+      "description": "ISO date of the transaction."
+    },
+    "transaction_type": {
+      "label": "Transaction Type",
+      "description": "Operation type (Loan Repayment, Wire Transfer, Card Purchase, Deposit, ATM Withdrawal)."
+    },
+    "account_segment": {
+      "label": "Account Segment",
+      "description": "Customer banking tier (Retail Basic, Premium, SME Business, Wealth)."
+    },
+    "amount": {
+      "label": "Transaction Amount",
+      "description": "Monetary value of the transaction."
+    },
+    "credit_score": {
+      "label": "Credit Score",
+      "description": "Synthetic credit score (520 to 840)."
+    },
+    "loan_amount": {
+      "label": "Loan Amount",
+      "description": "Associated loan principal amount (0 if non-loan account)."
+    },
+    "default_status": {
+      "label": "Default Status",
+      "description": "Indicates Default vs Current account standing."
+    }
+  },
+  "data_types": {
+    "transaction_id": "TEXT",
+    "transaction_date": "DATE",
+    "transaction_type": "TEXT",
+    "account_segment": "TEXT",
+    "amount": "REAL",
+    "credit_score": "REAL",
+    "loan_amount": "REAL",
+    "default_status": "TEXT"
+  },
+  "business_glossary": {
+    "Total Transaction Volume": "Sum of transaction amounts across all records.",
+    "Default Rate": "Percentage of records flagged with default_status = 'Default'.",
+    "Loan Exposure": "Total loan_amount across active accounts."
+  },
+  "kpis": [
+    {
+      "id": "total_volume",
+      "label": "Total Transaction Volume",
+      "description": "Sum of transaction amounts",
+      "format": "currency",
+      "sql": "SELECT ROUND(SUM(amount), 2) AS value FROM ds_banking_sample"
+    },
+    {
+      "id": "total_transactions",
+      "label": "Total Transactions",
+      "description": "Number of transaction records",
+      "format": "number",
+      "sql": "SELECT COUNT(*) AS value FROM ds_banking_sample"
+    },
+    {
+      "id": "avg_credit_score",
+      "label": "Avg Credit Score",
+      "description": "Mean synthetic credit score",
+      "format": "number",
+      "sql": "SELECT ROUND(AVG(credit_score), 1) AS value FROM ds_banking_sample"
+    },
+    {
+      "id": "default_rate_pct",
+      "label": "Default Rate",
+      "description": "Percentage of records in Default status",
+      "format": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN default_status = 'Default' THEN 1 ELSE 0 END) / COUNT(*), 2) AS value FROM ds_banking_sample"
+    }
+  ],
+  "suggested_questions": [
+    "What is the total transaction volume by transaction type?",
+    "Compare average credit score and loan amount across account segments.",
+    "How does credit score differ between Default and Current accounts?"
+  ],
+  "recommended_charts": [
+    {
+      "id": "volume_by_type",
+      "title": "Volume by Transaction Type",
+      "chart_type": "bar",
+      "x": "transaction_type",
+      "y": "total_amount",
+      "aggregation": "SUM(amount)",
+      "description": "Compares monetary flow by transaction category."
+    },
+    {
+      "id": "loans_by_segment",
+      "title": "Loan Exposure by Segment",
+      "chart_type": "bar",
+      "x": "account_segment",
+      "y": "total_loan",
+      "aggregation": "SUM(loan_amount)",
+      "description": "Shows loan concentration across customer tiers."
+    }
+  ],
+  "fallback_sql_templates": [
+    {
+      "id": "bank_by_type",
+      "keywords": ["type", "transaction", "volume", "amount"],
+      "title": "Transaction Volume by Type",
+      "chart_type": "bar",
+      "sql": "SELECT transaction_type, COUNT(*) AS txn_count, ROUND(SUM(amount), 2) AS total_amount, ROUND(AVG(amount), 2) AS avg_amount FROM ds_banking_sample GROUP BY transaction_type ORDER BY total_amount DESC LIMIT 50"
+    },
+    {
+      "id": "bank_by_segment",
+      "keywords": ["segment", "credit", "loan", "default"],
+      "title": "Credit & Default Summary by Account Segment",
+      "chart_type": "bar",
+      "sql": "SELECT account_segment, COUNT(*) AS accounts, ROUND(AVG(credit_score), 1) AS avg_credit_score, ROUND(SUM(loan_amount), 2) AS total_loan_amount, SUM(CASE WHEN default_status = 'Default' THEN 1 ELSE 0 END) AS default_count FROM ds_banking_sample GROUP BY account_segment ORDER BY total_loan_amount DESC LIMIT 20"
+    }
+  ]
+}

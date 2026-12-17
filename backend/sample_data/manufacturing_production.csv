@@ -1,0 +1,151 @@
+batch_id,production_date,production_line,machine,shift,product,units_produced,defective_units,downtime_hours,temperature_c,vibration_mm_s,defect_alert
+BATCH-2001,2025-12-16,Line A,Packer-01,Afternoon,Hydraulic Valve,505,8,3.22,68.5,3.03,Normal
+BATCH-2002,2025-06-02,Line A,CNC-01,Night,Gearbox Housing,338,14,0.55,88.8,1.44,High Defect
+BATCH-2003,2025-05-21,Line B,Assembly-01,Morning,Hydraulic Valve,247,14,2.91,88.7,7.6,High Defect
+BATCH-2004,2025-04-27,Line A,Press-01,Afternoon,Motor Shaft,353,8,3.17,89.3,4.62,Normal
+BATCH-2005,2025-12-12,Line C,Assembly-01,Night,Motor Shaft,226,12,1.91,88.9,1.3,High Defect
+BATCH-2006,2025-10-16,Line C,Press-01,Night,Control Bracket,506,18,0.11,94.0,1.99,Normal
+BATCH-2007,2025-03-14,Line B,Packer-01,Morning,Gearbox Housing,505,26,2.51,90.0,7.84,High Defect
+BATCH-2008,2025-12-11,Line A,CNC-01,Afternoon,Control Bracket,239,6,2.71,65.3,7.68,Normal
+BATCH-2009,2025-05-25,Line C,Packer-01,Afternoon,Sensor Module,259,14,2.59,92.1,5.98,High Defect
+BATCH-2010,2025-10-07,Line A,Press-01,Morning,Control Bracket,407,15,3.68,94.3,7.44,Normal
+BATCH-2011,2025-12-07,Line C,Press-01,Morning,Control Bracket,321,6,1.91,68.5,2.09,Normal
+BATCH-2012,2025-10-12,Line A,Packer-01,Morning,Gearbox Housing,350,5,0.29,70.3,2.12,Normal
+BATCH-2013,2025-03-17,Line A,Packer-01,Morning,Hydraulic Valve,348,25,1.96,88.3,6.96,High Defect
+BATCH-2014,2025-05-03,Line A,Packer-01,Afternoon,Hydraulic Valve,236,5,3.32,84.5,1.39,Normal
+BATCH-2015,2025-09-02,Line C,Press-01,Morning,Hydraulic Valve,315,13,3.93,63.8,6.61,High Defect
+BATCH-2016,2025-12-05,Line B,Press-01,Night,Sensor Module,235,6,3.05,77.4,2.82,Normal
+BATCH-2017,2025-08-17,Line C,Press-01,Afternoon,Gearbox Housing,211,13,1.25,96.0,7.39,High Defect
+BATCH-2018,2025-06-17,Line A,CNC-01,Afternoon,Sensor Module,255,4,2.3,64.2,3.21,Normal
+BATCH-2019,2025-12-03,Line B,Packer-01,Night,Motor Shaft,412,12,0.48,79.2,4.34,Normal
+BATCH-2020,2025-08-02,Line C,Packer-01,Night,Hydraulic Valve,400,8,1.9,77.4,2.87,Normal
+BATCH-2021,2025-02-05,Line C,CNC-01,Afternoon,Control Bracket,340,8,3.88,84.6,3.93,Normal
+BATCH-2022,2025-10-16,Line A,CNC-01,Morning,Control Bracket,229,5,0.25,87.3,3.92,Normal
+BATCH-2023,2025-01-28,Line C,Press-01,Night,Gearbox Housing,390,11,3.65,74.0,6.06,Normal
+BATCH-2024,2025-02-26,Line B,Packer-01,Afternoon,Motor Shaft,233,3,0.94,81.6,2.75,Normal
+BATCH-2025,2025-11-16,Line B,Packer-01,Afternoon,Gearbox Housing,322,17,4.89,81.5,7.09,High Defect
+BATCH-2026,2025-06-09,Line C,Packer-01,Morning,Sensor Module,516,13,2.95,90.2,3.15,Normal
+BATCH-2027,2025-01-17,Line B,Press-01,Morning,Hydraulic Valve,253,2,2.66,81.3,4.13,Normal
+BATCH-2028,2025-10-19,Line A,Packer-01,Morning,Control Bracket,394,4,1.36,77.4,2.35,Normal
+BATCH-2029,2025-08-07,Line C,CNC-01,Morning,Hydraulic Valve,260,6,1.86,87.7,1.56,Normal
+BATCH-2030,2025-12-15,Line B,Packer-01,Afternoon,Control Bracket,319,3,0.47,69.3,4.94,Normal
+BATCH-2031,2025-06-05,Line C,Packer-01,Afternoon,Sensor Module,337,5,0.03,63.5,4.09,Normal
+BATCH-2032,2025-10-01,Line A,CNC-02,Afternoon,Motor Shaft,347,4,0.54,66.1,4.83,Normal
+BATCH-2033,2025-02-10,Line C,CNC-02,Night,Sensor Module,361,9,0.88,64.5,7.49,Normal
+BATCH-2034,2025-06-17,Line B,Packer-01,Afternoon,Sensor Module,387,9,0.09,86.1,4.25,Normal
+BATCH-2035,2025-02-11,Line A,Packer-01,Afternoon,Motor Shaft,225,3,1.68,76.8,1.97,Normal
+BATCH-2036,2025-09-20,Line B,Press-01,Night,Motor Shaft,293,7,0.48,73.3,2.43,Normal
+BATCH-2037,2025-12-03,Line A,Press-01,Afternoon,Hydraulic Valve,300,2,0.64,65.5,3.07,Normal
+BATCH-2038,2025-10-18,Line A,CNC-02,Night,Control Bracket,417,30,4.68,87.7,6.75,High Defect
+BATCH-2039,2025-10-31,Line C,Packer-01,Afternoon,Motor Shaft,257,4,3.34,77.0,4.62,Normal
+BATCH-2040,2025-11-28,Line A,Press-01,Night,Gearbox Housing,338,7,1.21,77.7,1.47,Normal
+BATCH-2041,2025-01-23,Line A,Packer-01,Night,Sensor Module,376,11,,77.7,5.25,Normal
+BATCH-2042,2025-06-26,Line B,Packer-01,Night,Hydraulic Valve,344,12,1.89,82.6,4.86,Normal
+BATCH-2043,2025-03-24,Line C,CNC-01,Night,Hydraulic Valve,200,4,2.2,70.4,4.4,Normal
+BATCH-2044,2025-06-22,Line B,Press-01,Afternoon,Control Bracket,389,8,2.65,88.3,6.16,Normal
+BATCH-2045,2025-03-19,Line A,Press-01,Morning,Sensor Module,377,17,3.81,71.7,6.48,High Defect
+BATCH-2046,2025-02-14,Line B,CNC-01,Night,Hydraulic Valve,359,10,0.54,72.5,5.99,Normal
+BATCH-2047,2025-09-28,Line B,Packer-01,Afternoon,Motor Shaft,245,20,3.68,84.8,7.25,High Defect
+BATCH-2048,2025-09-07,Line A,Assembly-01,Night,Motor Shaft,189,3,3.98,74.3,2.52,Normal
+BATCH-2049,2025-09-28,Line A,CNC-02,Morning,Hydraulic Valve,219,9,3.07,72.1,6.95,High Defect
+BATCH-2050,2025-03-27,Line A,Press-01,Night,Hydraulic Valve,485,15,3.24,74.8,2.38,Normal
+BATCH-2051,2025-08-19,Line C,Assembly-01,Morning,Control Bracket,366,13,1.2,85.0,2.93,Normal
+BATCH-2052,2025-08-15,Line A,Packer-01,Morning,Motor Shaft,420,19,2.4,92.7,2.62,High Defect
+BATCH-2053,2025-05-10,Line B,Press-01,Afternoon,Sensor Module,450,4,2.54,76.2,2.38,Normal
+BATCH-2054,2025-03-25,Line A,Assembly-01,Afternoon,Sensor Module,232,5,0.35,86.2,4.97,Normal
+BATCH-2055,2025-01-15,Line B,Assembly-01,Night,Hydraulic Valve,403,26,4.52,65.1,7.85,High Defect
+BATCH-2056,2025-02-21,Line B,CNC-01,Afternoon,Sensor Module,371,13,0.92,70.0,8.46,Normal
+BATCH-2057,2025-08-30,Line C,Press-01,Morning,Hydraulic Valve,199,9,1.38,71.8,7.26,High Defect
+BATCH-2058,2025-09-29,Line B,Packer-01,Morning,Gearbox Housing,189,8,3.85,70.7,7.3,High Defect
+BATCH-2059,2025-02-03,Line B,CNC-01,Afternoon,Hydraulic Valve,334,5,2.62,66.1,2.94,Normal
+BATCH-2060,2025-01-02,Line A,Assembly-01,Night,Sensor Module,188,5,1.22,83.5,5.4,Normal
+BATCH-2061,2025-09-28,Line C,Press-01,Morning,Sensor Module,393,5,1.51,68.4,6.08,Normal
+BATCH-2062,2025-05-11,Line C,Packer-01,Night,Sensor Module,190,5,4.12,75.3,4.63,Normal
+BATCH-2063,2025-06-21,Line C,CNC-01,Afternoon,Gearbox Housing,356,3,2.44,70.2,6.0,Normal
+BATCH-2064,2025-09-04,Line A,CNC-01,Afternoon,Sensor Module,353,18,1.95,89.7,2.48,High Defect
+BATCH-2065,2025-06-12,Line C,CNC-02,Morning,Gearbox Housing,414,7,3.72,63.3,2.67,Normal
+BATCH-2066,2025-01-26,Line B,Packer-01,Afternoon,Sensor Module,422,11,2.3,70.6,6.7,Normal
+BATCH-2067,2025-06-24,Line C,Press-01,Afternoon,Gearbox Housing,368,4,4.02,76.9,4.12,Normal
+BATCH-2068,2025-02-11,Line A,Assembly-01,Night,Control Bracket,368,24,3.05,93.4,4.99,High Defect
+BATCH-2069,2025-11-06,Line B,Packer-01,Morning,Sensor Module,330,5,1.29,72.9,1.78,Normal
+BATCH-2070,2025-08-12,Line C,Assembly-01,Morning,Control Bracket,359,20,3.38,77.2,6.51,High Defect
+BATCH-2071,2025-11-09,Line B,CNC-01,Morning,Control Bracket,366,9,0.93,79.4,6.67,Normal
+BATCH-2072,2025-01-18,Line C,Assembly-01,Morning,Hydraulic Valve,214,2,3.99,70.0,5.91,Normal
+BATCH-2073,2025-07-24,Line C,CNC-02,Night,Control Bracket,369,20,3.02,74.6,6.77,High Defect
+BATCH-2074,2025-05-16,Line B,Press-01,Morning,Gearbox Housing,193,7,2.36,87.0,4.84,Normal
+BATCH-2075,2025-02-08,Line B,Assembly-01,Morning,Sensor Module,326,15,1.37,85.6,8.49,High Defect
+BATCH-2076,2025-02-04,Line B,CNC-02,Night,Control Bracket,224,26,3.6,89.6,8.26,High Defect
+BATCH-2077,2025-09-19,Line C,Packer-01,Afternoon,Motor Shaft,260,19,4.13,86.2,7.97,High Defect
+BATCH-2078,2025-10-11,Line A,CNC-01,Morning,Hydraulic Valve,301,12,1.55,88.9,1.39,Normal
+BATCH-2079,2025-07-30,Line A,Packer-01,Morning,Gearbox Housing,338,13,1.73,75.5,6.43,Normal
+BATCH-2080,2025-10-11,Line C,CNC-01,Morning,Motor Shaft,508,7,0.54,64.5,4.6,Normal
+BATCH-2081,2025-06-06,Line C,Packer-01,Morning,Hydraulic Valve,401,21,2.98,79.1,7.54,High Defect
+BATCH-2082,2025-02-11,Line A,CNC-02,Afternoon,Hydraulic Valve,357,11,,94.2,4.99,Normal
+BATCH-2083,2025-03-29,Line B,CNC-02,Night,Sensor Module,320,8,2.11,66.3,3.41,Normal
+BATCH-2084,2025-01-23,Line C,Packer-01,Morning,Hydraulic Valve,517,17,4.68,83.2,7.78,Normal
+BATCH-2085,2025-09-13,Line A,CNC-01,Morning,Sensor Module,315,19,3.48,84.1,6.8,High Defect
+BATCH-2086,2025-12-20,Line C,Packer-01,Afternoon,Motor Shaft,427,15,2.7,70.3,7.09,Normal
+BATCH-2087,2025-06-14,Line A,CNC-02,Afternoon,Control Bracket,427,3,3.62,77.8,3.68,Normal
+BATCH-2088,2025-08-20,Line C,Press-01,Afternoon,Hydraulic Valve,369,3,0.51,79.5,1.98,Normal
+BATCH-2089,2025-03-24,Line A,CNC-02,Morning,Gearbox Housing,328,20,4.84,94.1,7.51,High Defect
+BATCH-2090,2025-06-08,Line B,Packer-01,Night,Motor Shaft,277,14,2.09,87.9,4.84,High Defect
+BATCH-2091,2025-05-26,Line B,CNC-01,Morning,Control Bracket,438,6,0.2,77.5,2.96,Normal
+BATCH-2092,2025-07-08,Line B,Packer-01,Night,Control Bracket,326,15,4.51,80.2,7.38,High Defect
+BATCH-2093,2025-09-17,Line B,Press-01,Morning,Control Bracket,206,3,0.31,81.4,2.62,Normal
+BATCH-2094,2025-06-24,Line B,Packer-01,Afternoon,Sensor Module,492,17,4.14,66.0,8.32,Normal
+BATCH-2095,2025-06-21,Line C,Press-01,Morning,Hydraulic Valve,488,3,0.58,79.3,4.85,Normal
+BATCH-2096,2025-07-22,Line B,Packer-01,Afternoon,Hydraulic Valve,490,28,1.34,92.4,2.22,High Defect
+BATCH-2097,2025-01-10,Line C,Press-01,Night,Motor Shaft,439,26,1.26,90.2,5.09,High Defect
+BATCH-2098,2025-01-15,Line B,Press-01,Night,Gearbox Housing,393,24,3.69,81.8,7.02,High Defect
+BATCH-2099,2025-11-15,Line C,Assembly-01,Afternoon,Sensor Module,475,6,2.2,69.7,1.57,Normal
+BATCH-2100,2025-08-04,Line B,CNC-02,Night,Hydraulic Valve,196,7,1.85,81.5,6.31,Normal
+BATCH-2101,2025-02-02,Line A,Assembly-01,Night,Hydraulic Valve,390,9,3.56,79.1,5.66,Normal
+BATCH-2102,2025-03-31,Line C,CNC-02,Night,Hydraulic Valve,467,11,1.32,73.1,6.03,Normal
+BATCH-2103,2025-05-17,Line B,Packer-01,Afternoon,Sensor Module,361,28,4.18,85.0,7.53,High Defect
+BATCH-2104,2025-05-29,Line C,Assembly-01,Morning,Hydraulic Valve,322,6,1.25,81.0,2.84,Normal
+BATCH-2105,2025-05-29,Line C,CNC-02,Night,Control Bracket,342,11,3.03,78.3,5.29,Normal
+BATCH-2106,2025-03-17,Line A,Packer-01,Night,Sensor Module,374,15,3.25,92.5,4.08,High Defect
+BATCH-2107,2025-10-04,Line B,CNC-01,Afternoon,Gearbox Housing,357,17,0.9,93.4,5.99,High Defect
+BATCH-2108,2025-09-30,Line B,Packer-01,Night,Motor Shaft,250,9,1.01,65.7,6.61,Normal
+BATCH-2109,2025-10-10,Line A,CNC-02,Morning,Gearbox Housing,391,6,0.58,73.2,4.65,Normal
+BATCH-2110,2025-02-01,Line A,Assembly-01,Night,Control Bracket,424,25,2.0,84.1,6.72,High Defect
+BATCH-2111,2025-01-20,Line A,Packer-01,Morning,Sensor Module,199,11,0.74,93.0,2.48,High Defect
+BATCH-2112,2025-05-27,Line B,Assembly-01,Morning,Motor Shaft,199,1,4.13,62.3,5.35,Normal
+BATCH-2113,2025-03-26,Line B,Packer-01,Night,Control Bracket,248,8,0.47,90.9,4.62,Normal
+BATCH-2114,2025-04-10,Line C,Assembly-01,Night,Motor Shaft,275,5,2.83,62.5,3.66,Normal
+BATCH-2115,2025-03-14,Line A,Packer-01,Night,Control Bracket,398,11,0.78,79.5,1.83,Normal
+BATCH-2116,2025-10-27,Line B,Press-01,Morning,Gearbox Housing,313,3,1.38,75.0,4.46,Normal
+BATCH-2117,2025-03-24,Line C,Packer-01,Morning,Motor Shaft,514,8,1.95,74.2,2.93,Normal
+BATCH-2118,2025-03-11,Line B,Packer-01,Night,Motor Shaft,240,10,1.73,83.7,8.07,High Defect
+BATCH-2119,2025-12-08,Line B,CNC-02,Afternoon,Sensor Module,371,5,2.26,76.1,5.21,Normal
+BATCH-2120,2025-02-28,Line A,CNC-02,Night,Sensor Module,221,4,3.85,79.9,5.06,Normal
+BATCH-2121,2025-12-16,Line A,Packer-01,Night,Hydraulic Valve,473,15,1.86,80.2,2.4,Normal
+BATCH-2122,2025-10-17,Line A,Packer-01,Afternoon,Gearbox Housing,441,3,1.74,77.1,1.61,Normal
+BATCH-2123,2025-10-25,Line A,Packer-01,Afternoon,Motor Shaft,191,9,,75.5,7.16,High Defect
+BATCH-2124,2025-08-31,Line A,CNC-01,Afternoon,Motor Shaft,212,4,4.14,80.4,1.64,Normal
+BATCH-2125,2025-07-16,Line A,Press-01,Afternoon,Hydraulic Valve,249,19,2.57,88.0,8.34,High Defect
+BATCH-2126,2025-10-04,Line B,Assembly-01,Afternoon,Gearbox Housing,518,28,0.5,91.7,2.17,High Defect
+BATCH-2127,2025-08-07,Line B,Packer-01,Morning,Hydraulic Valve,181,11,3.82,87.7,8.34,High Defect
+BATCH-2128,2025-02-28,Line C,Assembly-01,Morning,Hydraulic Valve,415,8,3.05,73.8,3.21,Normal
+BATCH-2129,2025-01-26,Line A,Assembly-01,Night,Gearbox Housing,303,4,2.51,69.0,1.94,Normal
+BATCH-2130,2025-05-30,Line A,CNC-01,Afternoon,Control Bracket,299,15,1.39,80.4,6.71,High Defect
+BATCH-2131,2025-12-06,Line A,Packer-01,Afternoon,Sensor Module,486,23,4.48,88.3,7.17,High Defect
+BATCH-2132,2025-11-18,Line C,CNC-02,Afternoon,Motor Shaft,320,17,4.63,64.1,8.12,High Defect
+BATCH-2133,2025-06-14,Line C,Assembly-01,Night,Control Bracket,204,18,4.1,95.1,8.07,High Defect
+BATCH-2134,2025-06-04,Line C,Assembly-01,Afternoon,Hydraulic Valve,333,13,4.37,74.8,6.71,Normal
+BATCH-2135,2025-05-12,Line C,CNC-02,Afternoon,Gearbox Housing,467,6,1.63,76.0,4.24,Normal
+BATCH-2136,2025-05-19,Line A,Press-01,Night,Gearbox Housing,410,25,0.8,90.8,1.87,High Defect
+BATCH-2137,2025-09-04,Line B,Packer-01,Night,Gearbox Housing,217,13,3.15,68.4,6.76,High Defect
+BATCH-2138,2025-09-04,Line A,Press-01,Afternoon,Gearbox Housing,288,11,5.0,93.9,8.22,Normal
+BATCH-2139,2025-10-02,Line A,Packer-01,Night,Hydraulic Valve,383,24,1.6,93.1,5.23,High Defect
+BATCH-2140,2025-08-30,Line C,Press-01,Afternoon,Motor Shaft,364,3,4.12,79.4,4.83,Normal
+BATCH-2141,2025-10-12,Line B,CNC-02,Afternoon,Motor Shaft,391,19,0.87,63.6,7.51,High Defect
+BATCH-2142,2025-09-14,Line C,Packer-01,Night,Control Bracket,331,7,3.5,67.2,3.61,Normal
+BATCH-2143,2025-03-14,Line C,Press-01,Afternoon,Control Bracket,508,25,1.48,87.1,4.56,High Defect
+BATCH-2144,2025-02-09,Line C,Packer-01,Afternoon,Hydraulic Valve,457,30,4.32,95.7,8.19,High Defect
+BATCH-2145,2025-09-17,Line C,CNC-01,Morning,Control Bracket,250,12,0.04,90.6,2.89,High Defect
+BATCH-2146,2025-01-05,Line B,Press-01,Morning,Sensor Module,506,19,2.05,84.7,5.7,Normal
+BATCH-2147,2025-12-13,Line C,Packer-01,Afternoon,Gearbox Housing,188,4,0.07,80.0,3.21,Normal
+BATCH-2148,2025-05-18,Line B,CNC-02,Morning,Gearbox Housing,448,6,3.42,67.1,2.6,Normal
+BATCH-2149,2025-02-12,Line B,CNC-01,Afternoon,Control Bracket,415,11,3.67,81.2,8.43,Normal
+BATCH-2150,2025-02-13,Line C,CNC-01,Morning,Control Bracket,374,5,2.95,74.8,4.67,Normal

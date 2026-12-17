@@ -31,6 +31,12 @@ class Settings(BaseSettings):
     llm_provider: str = "openai"
     llm_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
+    llm_base_url: str = ""
+    llm_timeout_seconds: float = 20.0
+
+    sql_query_timeout_seconds: float = 3.0
+    max_sql_limit: int = 500
+    max_sql_retries: int = 2
 
     model_config = SettingsConfigDict(
         env_file=str(PROJECT_ROOT / ".env"),

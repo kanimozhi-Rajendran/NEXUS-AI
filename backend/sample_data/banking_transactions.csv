@@ -1,0 +1,121 @@
+transaction_id,transaction_date,transaction_type,account_segment,amount,credit_score,loan_amount,default_status
+TXN-4001,2025-07-21,Card Purchase,Wealth,13088.92,768,16857.05,Current
+TXN-4002,2025-05-27,Card Purchase,Premium,669.34,825,7299.72,Current
+TXN-4003,2025-12-06,Loan Repayment,Wealth,12727.55,819,9708.65,Current
+TXN-4004,2025-07-21,Wire Transfer,SME Business,12829.53,548,8693.01,Current
+TXN-4005,2025-11-02,Card Purchase,Premium,4263.48,823,16377.95,Current
+TXN-4006,2025-09-13,Loan Repayment,SME Business,22743.77,808,8660.93,Current
+TXN-4007,2025-11-08,ATM Withdrawal,SME Business,4250.46,539,0.0,Current
+TXN-4008,2025-03-11,Wire Transfer,Retail Basic,12656.07,520,16880.53,Default
+TXN-4009,2025-10-31,Card Purchase,Premium,22054.39,685,0.0,Current
+TXN-4010,2025-12-09,Wire Transfer,Retail Basic,20322.45,706,0.0,Current
+TXN-4011,2025-08-15,Deposit,Retail Basic,8107.32,685,9713.44,Current
+TXN-4012,2025-07-05,Deposit,SME Business,4218.02,807,134025.61,Current
+TXN-4013,2025-10-24,Wire Transfer,Premium,9109.19,670,7678.16,Default
+TXN-4014,2025-09-15,Deposit,Retail Basic,4406.77,682,59557.46,Current
+TXN-4015,2025-02-18,Wire Transfer,SME Business,17899.7,641,17170.71,Current
+TXN-4016,2025-02-28,Card Purchase,Wealth,317.98,627,8992.6,Current
+TXN-4017,2025-07-16,Loan Repayment,Retail Basic,9290.12,734,9480.61,Current
+TXN-4018,2025-03-28,Card Purchase,Wealth,2474.72,765,67943.91,Current
+TXN-4019,2025-02-26,Deposit,Retail Basic,19189.71,537,12840.35,Default
+TXN-4020,2025-02-20,Loan Repayment,SME Business,4119.87,712,9091.56,Current
+TXN-4021,2025-03-25,Card Purchase,Wealth,16921.41,740,107939.9,Current
+TXN-4022,2025-10-07,Loan Repayment,Retail Basic,7976.37,617,33893.09,Current
+TXN-4023,2025-10-12,Card Purchase,SME Business,7169.23,569,0.0,Current
+TXN-4024,2025-11-20,Deposit,Premium,1350.66,521,28041.23,Current
+TXN-4025,2025-02-14,ATM Withdrawal,Wealth,4828.21,533,7660.62,Default
+TXN-4026,2025-02-19,Deposit,Retail Basic,7431.61,723,31895.33,Current
+TXN-4027,2025-08-17,ATM Withdrawal,Wealth,4473.83,715,13589.62,Default
+TXN-4028,2025-12-11,Deposit,SME Business,5464.63,657,56451.97,Current
+TXN-4029,2025-10-14,Loan Repayment,Retail Basic,16050.32,797,36518.77,Current
+TXN-4030,2025-10-24,Loan Repayment,Wealth,19649.9,734,68647.82,Current
+TXN-4031,2025-09-25,Wire Transfer,Wealth,7204.0,722,103250.23,Current
+TXN-4032,2025-04-22,ATM Withdrawal,Premium,2926.35,749,9645.11,Current
+TXN-4033,2025-11-21,Wire Transfer,Premium,1067.3,560,117674.16,Current
+TXN-4034,2025-07-26,Wire Transfer,SME Business,7704.6,554,0.0,Current
+TXN-4035,2025-11-19,ATM Withdrawal,SME Business,20565.43,786,36004.75,Default
+TXN-4036,2025-02-24,ATM Withdrawal,Wealth,2740.39,596,8669.81,Current
+TXN-4037,2025-12-05,Loan Repayment,Retail Basic,18867.54,794,16700.52,Current
+TXN-4038,2025-07-28,Deposit,Wealth,942.49,661,28580.99,Current
+TXN-4039,2025-05-21,Loan Repayment,Wealth,21354.75,689,110552.85,Current
+TXN-4040,2025-12-20,Card Purchase,Retail Basic,8138.58,,14149.27,Current
+TXN-4041,2025-11-30,Loan Repayment,Premium,3264.21,746,13962.39,Current
+TXN-4042,2025-07-14,Loan Repayment,Premium,10626.32,728,119440.57,Current
+TXN-4043,2025-10-22,Loan Repayment,Premium,1616.85,779,28502.24,Current
+TXN-4044,2025-08-25,Loan Repayment,Premium,4662.65,622,0.0,Current
+TXN-4045,2025-11-25,Loan Repayment,SME Business,16924.51,660,16455.78,Current
+TXN-4046,2025-09-03,Loan Repayment,Retail Basic,5840.63,770,63949.02,Current
+TXN-4047,2025-01-18,ATM Withdrawal,SME Business,8291.48,652,131911.33,Default
+TXN-4048,2025-12-16,Deposit,Retail Basic,3947.45,812,9410.63,Current
+TXN-4049,2025-12-19,Wire Transfer,SME Business,15653.77,782,0.0,Current
+TXN-4050,2025-11-11,Loan Repayment,Wealth,21880.35,608,70866.86,Default
+TXN-4051,2025-06-07,Card Purchase,SME Business,10197.29,712,14815.49,Current
+TXN-4052,2025-07-14,ATM Withdrawal,Wealth,14046.39,523,74738.87,Current
+TXN-4053,2025-11-27,ATM Withdrawal,SME Business,7194.99,575,27812.84,Current
+TXN-4054,2025-02-02,Card Purchase,SME Business,6300.77,672,7607.32,Current
+TXN-4055,2025-06-04,ATM Withdrawal,Wealth,15868.0,591,102916.39,Current
+TXN-4056,2025-04-11,Card Purchase,Wealth,9737.17,538,69057.34,Current
+TXN-4057,2025-04-01,Card Purchase,Premium,16485.75,763,114905.9,Current
+TXN-4058,2025-10-17,ATM Withdrawal,Premium,7082.6,761,9114.34,Current
+TXN-4059,2025-08-07,Wire Transfer,SME Business,15721.98,633,13754.98,Current
+TXN-4060,2025-11-24,Card Purchase,SME Business,6286.7,670,35371.65,Current
+TXN-4061,2025-10-02,ATM Withdrawal,Retail Basic,11357.02,619,57586.41,Current
+TXN-4062,2025-10-22,Card Purchase,Wealth,1340.05,597,9755.49,Current
+TXN-4063,2025-11-23,Deposit,Premium,7623.97,612,0.0,Current
+TXN-4064,2025-03-31,Wire Transfer,SME Business,15244.42,522,29825.87,Current
+TXN-4065,2025-07-29,ATM Withdrawal,Premium,11772.82,565,8791.92,Current
+TXN-4066,2025-01-11,Deposit,Wealth,9227.34,539,59138.58,Current
+TXN-4067,2025-06-29,Card Purchase,Premium,474.18,522,128409.72,Default
+TXN-4068,2025-01-27,Card Purchase,Premium,2505.38,777,61219.24,Current
+TXN-4069,2025-03-13,Card Purchase,SME Business,10966.71,786,65470.29,Current
+TXN-4070,2025-07-29,Card Purchase,Wealth,8650.85,616,9642.62,Current
+TXN-4071,2025-03-31,Loan Repayment,Premium,5418.62,587,9096.9,Current
+TXN-4072,2025-10-04,Loan Repayment,SME Business,17079.64,539,35614.82,Default
+TXN-4073,2025-01-28,ATM Withdrawal,Retail Basic,14272.45,544,105892.08,Current
+TXN-4074,2025-04-19,Loan Repayment,Wealth,10688.55,583,60178.4,Current
+TXN-4075,2025-03-15,Loan Repayment,SME Business,10126.98,571,120731.13,Current
+TXN-4076,2025-02-27,Deposit,Retail Basic,12300.01,836,0.0,Current
+TXN-4077,2025-08-01,Deposit,Premium,14633.64,654,74225.83,Current
+TXN-4078,2025-05-04,Card Purchase,Premium,988.96,774,8979.92,Current
+TXN-4079,2025-02-19,Loan Repayment,Retail Basic,16133.97,576,68295.93,Default
+TXN-4080,2025-11-29,ATM Withdrawal,Retail Basic,17377.97,,0.0,Current
+TXN-4081,2025-04-03,Wire Transfer,Wealth,23728.49,671,14839.25,Current
+TXN-4082,2025-01-27,Loan Repayment,SME Business,8673.94,680,34289.99,Current
+TXN-4083,2025-11-18,Loan Repayment,Premium,15935.67,607,14358.87,Current
+TXN-4084,2025-08-25,Card Purchase,Retail Basic,8971.16,695,7515.27,Current
+TXN-4085,2025-03-02,Card Purchase,Wealth,16571.61,764,33428.93,Current
+TXN-4086,2025-11-02,Wire Transfer,Retail Basic,23558.49,601,0.0,Current
+TXN-4087,2025-03-11,Deposit,Wealth,4387.1,714,15501.11,Current
+TXN-4088,2025-06-13,Deposit,Wealth,2750.42,730,27641.33,Current
+TXN-4089,2025-02-21,Loan Repayment,Premium,23470.49,693,65450.51,Current
+TXN-4090,2025-11-13,Deposit,Premium,11589.63,717,9364.53,Current
+TXN-4091,2025-03-29,Loan Repayment,Retail Basic,15457.62,600,71802.49,Current
+TXN-4092,2025-11-29,Loan Repayment,Wealth,7725.78,689,12976.58,Current
+TXN-4093,2025-02-18,Deposit,Wealth,19618.71,560,31464.21,Current
+TXN-4094,2025-08-03,Deposit,Wealth,7616.25,774,125521.43,Default
+TXN-4095,2025-10-18,Loan Repayment,Retail Basic,19829.64,829,67681.99,Current
+TXN-4096,2025-08-24,Wire Transfer,Wealth,22810.76,706,0.0,Current
+TXN-4097,2025-12-07,Card Purchase,Wealth,17212.54,706,118291.17,Default
+TXN-4098,2025-01-27,Wire Transfer,Retail Basic,8222.21,669,65428.71,Current
+TXN-4099,2025-04-14,Wire Transfer,Wealth,3409.46,729,0.0,Current
+TXN-4100,2025-06-26,Wire Transfer,Retail Basic,22328.33,721,8390.47,Current
+TXN-4101,2025-08-22,Loan Repayment,Wealth,1158.92,821,0.0,Current
+TXN-4102,2025-08-13,Deposit,Premium,23134.14,522,69606.17,Current
+TXN-4103,2025-03-10,ATM Withdrawal,Wealth,22188.3,610,122827.96,Current
+TXN-4104,2025-11-11,Loan Repayment,Wealth,15795.93,830,15018.5,Current
+TXN-4105,2025-08-03,Wire Transfer,SME Business,9575.98,695,14787.81,Current
+TXN-4106,2025-11-23,ATM Withdrawal,SME Business,20240.85,800,15953.43,Current
+TXN-4107,2025-12-02,Wire Transfer,Premium,5068.67,668,114430.57,Current
+TXN-4108,2025-12-11,Wire Transfer,SME Business,17061.5,700,64617.21,Current
+TXN-4109,2025-01-16,Deposit,SME Business,21064.97,736,0.0,Current
+TXN-4110,2025-05-30,Deposit,Premium,1316.17,548,7905.79,Current
+TXN-4111,2025-08-23,Card Purchase,Premium,20152.39,671,9146.66,Default
+TXN-4112,2025-05-31,Loan Repayment,Premium,17829.5,807,29480.92,Current
+TXN-4113,2025-04-17,Loan Repayment,Wealth,9328.87,680,56299.14,Current
+TXN-4114,2025-04-13,ATM Withdrawal,Wealth,19927.25,708,65909.0,Current
+TXN-4115,2025-03-06,Card Purchase,Wealth,4295.24,558,9679.31,Current
+TXN-4116,2025-05-14,Deposit,Retail Basic,10309.9,804,13335.3,Current
+TXN-4117,2025-06-18,Loan Repayment,SME Business,11215.97,599,0.0,Current
+TXN-4118,2025-10-24,ATM Withdrawal,Retail Basic,18578.05,840,71691.23,Current
+TXN-4119,2025-02-07,ATM Withdrawal,SME Business,1790.86,682,59539.26,Current
+TXN-4120,2025-04-23,ATM Withdrawal,Premium,10008.63,,63116.63,Current

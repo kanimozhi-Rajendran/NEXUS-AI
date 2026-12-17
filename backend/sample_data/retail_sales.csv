@@ -1,0 +1,151 @@
+order_id,order_date,product,category,region,customer_segment,quantity,unit_price,discount_pct,sales,return_status
+ORD-1001,2025-02-23,Adjustable Dumbbell,Fitness,North,Home Office,5,145.0,0.0,725.0,Not Returned
+ORD-1002,2025-02-18,Adjustable Dumbbell,Fitness,East,Home Office,2,145.0,0.1,261.0,Returned
+ORD-1003,2025-10-08,Running Shoes,Apparel,North,Home Office,1,110.0,0.1,99.0,Not Returned
+ORD-1004,2025-03-24,Espresso Maker,Home & Kitchen,North,Home Office,5,249.0,0.15,1058.25,Returned
+ORD-1005,2025-02-18,Espresso Maker,Home & Kitchen,South,Consumer,4,249.0,0.25,747.0,Not Returned
+ORD-1006,2025-10-03,Espresso Maker,Home & Kitchen,North,Corporate,5,249.0,0.15,1058.25,Not Returned
+ORD-1007,2025-11-14,Smart Watch,Electronics,West,Corporate,2,199.5,0.1,359.1,Not Returned
+ORD-1008,2025-05-30,Cotton Hoodie,Apparel,East,Home Office,2,54.0,0.0,108.0,Not Returned
+ORD-1009,2025-07-07,Smart Watch,Electronics,West,Consumer,7,199.5,0.0,1396.5,Not Returned
+ORD-1010,2025-02-07,Bluetooth Speaker,Electronics,South,Consumer,5,64.0,0.1,288.0,Not Returned
+ORD-1011,2025-11-25,Yoga Mat,Fitness,East,Home Office,4,39.5,0.0,158.0,Not Returned
+ORD-1012,2025-06-12,Ergonomic Chair,Home & Kitchen,North,Corporate,1,320.0,0.0,320.0,Returned
+ORD-1013,2025-11-27,Espresso Maker,Home & Kitchen,North,Consumer,6,249.0,0.0,1494.0,Not Returned
+ORD-1014,2025-10-28,Air Fryer,Home & Kitchen,North,Consumer,4,129.0,0.1,464.4,Not Returned
+ORD-1015,2025-09-19,Espresso Maker,Home & Kitchen,West,Corporate,6,249.0,0.0,1494.0,Not Returned
+ORD-1016,2025-12-16,Air Fryer,Home & Kitchen,North,Consumer,2,129.0,0.0,258.0,Not Returned
+ORD-1017,2025-05-10,Espresso Maker,Home & Kitchen,East,Corporate,7,249.0,0.1,1568.7,Not Returned
+ORD-1018,2025-05-18,Ergonomic Chair,Home & Kitchen,West,Consumer,2,320.0,0.1,576.0,Not Returned
+ORD-1019,2025-05-16,Adjustable Dumbbell,Fitness,South,Corporate,7,145.0,0.0,1015.0,Returned
+ORD-1020,2025-11-25,Ergonomic Chair,Home & Kitchen,West,Home Office,2,320.0,0.2,512.0,Not Returned
+ORD-1021,2025-09-30,Ergonomic Chair,Home & Kitchen,East,Consumer,6,320.0,0.15,1632.0,Not Returned
+ORD-1022,2025-06-08,Wireless Headphones,Electronics,East,Corporate,1,89.99,0.0,89.99,Not Returned
+ORD-1023,2025-02-06,Running Shoes,Apparel,North,Home Office,2,110.0,0.0,220.0,Not Returned
+ORD-1024,2025-09-29,Ergonomic Chair,Home & Kitchen,West,Consumer,8,320.0,0.2,2048.0,Returned
+ORD-1025,2025-12-11,Yoga Mat,Fitness,South,Consumer,4,39.5,0.1,142.2,Not Returned
+ORD-1026,2025-06-24,Adjustable Dumbbell,Fitness,South,Home Office,8,145.0,0.0,1160.0,Not Returned
+ORD-1027,2025-02-01,Wireless Headphones,Electronics,East,Consumer,4,89.99,0.0,359.96,Not Returned
+ORD-1028,2025-12-10,Running Shoes,Apparel,North,Consumer,6,110.0,0.0,660.0,Not Returned
+ORD-1029,2025-07-29,Air Fryer,Home & Kitchen,North,Consumer,8,129.0,0.0,1032.0,Not Returned
+ORD-1030,2025-01-29,Running Shoes,Apparel,North,Home Office,7,110.0,0.05,731.5,Not Returned
+ORD-1031,2025-02-26,Adjustable Dumbbell,Fitness,East,Home Office,2,145.0,0.0,290.0,Not Returned
+ORD-1032,2025-08-26,Running Shoes,Apparel,North,Home Office,8,110.0,0.0,880.0,Not Returned
+ORD-1033,2025-02-21,Running Shoes,Apparel,West,Consumer,8,110.0,0.15,748.0,Not Returned
+ORD-1034,2025-05-03,Wireless Headphones,Electronics,East,Home Office,1,89.99,0.25,67.49,Not Returned
+ORD-1035,2025-03-27,Bluetooth Speaker,Electronics,South,Corporate,4,64.0,0.15,217.6,Not Returned
+ORD-1036,2025-05-28,Espresso Maker,Home & Kitchen,North,Corporate,5,249.0,0.2,996.0,Not Returned
+ORD-1037,2025-06-02,Espresso Maker,Home & Kitchen,East,Home Office,8,249.0,,1992.0,Not Returned
+ORD-1038,2025-10-28,Running Shoes,Apparel,West,Home Office,1,110.0,0.1,99.0,Returned
+ORD-1039,2025-04-07,Air Fryer,Home & Kitchen,South,Home Office,3,129.0,0.0,387.0,Not Returned
+ORD-1040,2025-10-20,Smart Watch,Electronics,East,Home Office,4,199.5,0.05,758.1,Not Returned
+ORD-1041,2025-09-26,Running Shoes,Apparel,East,Consumer,2,110.0,0.05,209.0,Not Returned
+ORD-1042,2025-12-11,Cotton Hoodie,Apparel,West,Consumer,6,54.0,0.0,324.0,Not Returned
+ORD-1043,2025-10-17,Adjustable Dumbbell,Fitness,South,Corporate,2,145.0,0.0,290.0,Not Returned
+ORD-1044,2025-02-06,Smart Watch,Electronics,North,Consumer,5,199.5,0.0,997.5,Not Returned
+ORD-1045,2025-11-11,Running Shoes,Apparel,South,Consumer,8,110.0,0.15,748.0,Not Returned
+ORD-1046,2025-03-11,Adjustable Dumbbell,Fitness,East,Home Office,5,145.0,0.2,580.0,Returned
+ORD-1047,2025-06-26,Denim Jacket,Apparel,North,Consumer,3,85.0,0.0,255.0,Not Returned
+ORD-1048,2025-01-28,Running Shoes,Apparel,East,Corporate,8,110.0,0.0,880.0,Not Returned
+ORD-1049,2025-11-24,Smart Watch,Electronics,East,Corporate,1,199.5,0.0,199.5,Not Returned
+ORD-1050,2025-12-21,Denim Jacket,Apparel,North,Corporate,7,85.0,0.1,535.5,Returned
+ORD-1051,2025-07-07,Bluetooth Speaker,Electronics,East,Corporate,3,64.0,0.05,182.4,Returned
+ORD-1052,2025-10-15,Wireless Headphones,Electronics,West,Consumer,4,89.99,0.1,323.96,Not Returned
+ORD-1053,2025-03-26,Espresso Maker,Home & Kitchen,West,Home Office,3,249.0,0.2,597.6,Returned
+ORD-1054,2025-07-31,Bluetooth Speaker,Electronics,West,Consumer,3,64.0,0.1,172.8,Not Returned
+ORD-1055,2025-07-16,Adjustable Dumbbell,Fitness,West,Consumer,5,145.0,0.0,725.0,Not Returned
+ORD-1056,2025-06-07,Wireless Headphones,Electronics,West,Consumer,4,89.99,0.15,305.97,Not Returned
+ORD-1057,2025-02-06,Running Shoes,Apparel,North,Home Office,4,110.0,0.05,418.0,Not Returned
+ORD-1058,2025-06-20,Denim Jacket,Apparel,South,Home Office,7,85.0,0.1,535.5,Not Returned
+ORD-1059,2025-01-21,Wireless Headphones,Electronics,North,Corporate,3,89.99,0.1,242.97,Not Returned
+ORD-1060,2025-03-02,Smart Watch,Electronics,East,Corporate,6,199.5,0.05,1137.15,Not Returned
+ORD-1061,2025-09-25,Espresso Maker,Home & Kitchen,West,Consumer,5,249.0,0.0,1245.0,Not Returned
+ORD-1062,2025-12-08,Ergonomic Chair,Home & Kitchen,East,Home Office,4,320.0,0.05,1216.0,Returned
+ORD-1063,2025-06-09,Cotton Hoodie,Apparel,East,Home Office,2,54.0,0.1,97.2,Not Returned
+ORD-1064,2025-12-08,Adjustable Dumbbell,Fitness,South,Corporate,5,145.0,0.1,652.5,Not Returned
+ORD-1065,2025-06-06,Espresso Maker,Home & Kitchen,East,Consumer,5,249.0,0.05,1182.75,Not Returned
+ORD-1066,2025-04-21,Denim Jacket,Apparel,North,Home Office,6,85.0,0.05,484.5,Not Returned
+ORD-1067,2025-12-07,Ergonomic Chair,Home & Kitchen,South,Home Office,3,320.0,0.1,864.0,Not Returned
+ORD-1068,2025-04-13,Adjustable Dumbbell,Fitness,East,Consumer,4,145.0,0.1,522.0,Not Returned
+ORD-1069,2025-08-23,Bluetooth Speaker,Electronics,North,Consumer,8,64.0,0.1,460.8,Not Returned
+ORD-1070,2025-07-25,Espresso Maker,Home & Kitchen,West,Home Office,4,249.0,0.1,896.4,Not Returned
+ORD-1071,2025-02-25,Running Shoes,Apparel,North,Home Office,1,110.0,0.2,88.0,Not Returned
+ORD-1072,2025-03-05,Espresso Maker,Home & Kitchen,North,Home Office,8,249.0,0.0,1992.0,Not Returned
+ORD-1073,2025-11-11,Air Fryer,Home & Kitchen,North,Corporate,6,129.0,0.25,580.5,Not Returned
+ORD-1074,2025-09-02,Ergonomic Chair,Home & Kitchen,South,Home Office,8,320.0,,2560.0,Not Returned
+ORD-1075,2025-11-18,Air Fryer,Home & Kitchen,North,Consumer,5,129.0,0.15,548.25,Not Returned
+ORD-1076,2025-10-05,Running Shoes,Apparel,North,Consumer,5,110.0,0.0,550.0,Not Returned
+ORD-1077,2025-02-03,Smart Watch,Electronics,North,Consumer,7,199.5,0.1,1256.85,Not Returned
+ORD-1078,2025-08-05,Espresso Maker,Home & Kitchen,South,Home Office,8,249.0,0.05,1892.4,Not Returned
+ORD-1079,2025-07-15,Espresso Maker,Home & Kitchen,West,Home Office,1,249.0,0.15,211.65,Not Returned
+ORD-1080,2025-08-04,Air Fryer,Home & Kitchen,North,Corporate,5,129.0,0.15,548.25,Not Returned
+ORD-1081,2025-09-07,Ergonomic Chair,Home & Kitchen,East,Home Office,4,320.0,0.05,1216.0,Not Returned
+ORD-1082,2025-03-08,Wireless Headphones,Electronics,South,Home Office,7,89.99,0.1,566.94,Not Returned
+ORD-1083,2025-08-26,Yoga Mat,Fitness,East,Corporate,1,39.5,0.0,39.5,Not Returned
+ORD-1084,2025-07-15,Bluetooth Speaker,Electronics,North,Corporate,6,64.0,0.0,384.0,Not Returned
+ORD-1085,2025-10-05,Denim Jacket,Apparel,West,Corporate,5,85.0,0.15,361.25,Not Returned
+ORD-1086,2025-12-01,Wireless Headphones,Electronics,West,Corporate,4,89.99,0.1,323.96,Not Returned
+ORD-1087,2025-05-04,Wireless Headphones,Electronics,West,Consumer,4,89.99,0.15,305.97,Not Returned
+ORD-1088,2025-07-09,Bluetooth Speaker,Electronics,South,Consumer,4,64.0,0.05,243.2,Not Returned
+ORD-1089,2025-06-10,Bluetooth Speaker,Electronics,East,Home Office,2,64.0,0.15,108.8,Not Returned
+ORD-1090,2025-02-09,Smart Watch,Electronics,East,Corporate,7,199.5,0.05,1326.67,Not Returned
+ORD-1091,2025-12-18,Yoga Mat,Fitness,East,Home Office,4,39.5,0.0,158.0,Not Returned
+ORD-1092,2025-07-10,Yoga Mat,Fitness,West,Home Office,1,39.5,0.0,39.5,Not Returned
+ORD-1093,2025-02-25,Smart Watch,Electronics,South,Corporate,1,199.5,0.15,169.57,Not Returned
+ORD-1094,2025-09-26,Espresso Maker,Home & Kitchen,West,Home Office,8,249.0,0.1,1792.8,Not Returned
+ORD-1095,2025-11-01,Adjustable Dumbbell,Fitness,North,Home Office,8,145.0,0.05,1102.0,Not Returned
+ORD-1096,2025-08-27,Denim Jacket,Apparel,South,Consumer,2,85.0,0.0,170.0,Not Returned
+ORD-1097,2025-04-05,Yoga Mat,Fitness,East,Corporate,6,39.5,0.0,237.0,Not Returned
+ORD-1098,2025-05-23,Air Fryer,Home & Kitchen,North,Corporate,6,129.0,0.0,774.0,Not Returned
+ORD-1099,2025-10-13,Ergonomic Chair,Home & Kitchen,North,Consumer,2,320.0,0.0,640.0,Not Returned
+ORD-1100,2025-06-01,Running Shoes,Apparel,East,Home Office,8,110.0,0.05,836.0,Returned
+ORD-1101,2025-10-12,Running Shoes,Apparel,South,Consumer,5,110.0,0.1,495.0,Not Returned
+ORD-1102,2025-06-07,Ergonomic Chair,Home & Kitchen,South,Home Office,6,320.0,0.05,1824.0,Not Returned
+ORD-1103,2025-12-21,Denim Jacket,Apparel,North,Home Office,4,85.0,0.0,340.0,Not Returned
+ORD-1104,2025-09-27,Bluetooth Speaker,Electronics,North,Home Office,8,64.0,0.0,512.0,Not Returned
+ORD-1105,2025-06-05,Yoga Mat,Fitness,South,Consumer,4,39.5,0.0,158.0,Not Returned
+ORD-1106,2025-05-31,Wireless Headphones,Electronics,East,Consumer,5,89.99,0.0,449.95,Returned
+ORD-1107,2025-08-30,Bluetooth Speaker,Electronics,East,Corporate,2,64.0,0.2,102.4,Not Returned
+ORD-1108,2025-03-01,Air Fryer,Home & Kitchen,South,Consumer,1,129.0,0.0,129.0,Not Returned
+ORD-1109,2025-06-06,Smart Watch,Electronics,South,Consumer,1,199.5,0.0,199.5,Not Returned
+ORD-1110,2025-04-27,Smart Watch,Electronics,West,Consumer,7,199.5,0.1,1256.85,Not Returned
+ORD-1111,2025-08-09,Ergonomic Chair,Home & Kitchen,South,Corporate,5,320.0,,1600.0,Not Returned
+ORD-1112,2025-04-20,Denim Jacket,Apparel,East,Consumer,2,85.0,0.2,136.0,Returned
+ORD-1113,2025-01-03,Denim Jacket,Apparel,East,Consumer,4,85.0,0.0,340.0,Returned
+ORD-1114,2025-05-26,Espresso Maker,Home & Kitchen,South,Home Office,8,249.0,0.0,1992.0,Not Returned
+ORD-1115,2025-12-06,Air Fryer,Home & Kitchen,North,Consumer,5,129.0,0.15,548.25,Not Returned
+ORD-1116,2025-03-15,Running Shoes,Apparel,South,Home Office,4,110.0,0.1,396.0,Not Returned
+ORD-1117,2025-06-06,Smart Watch,Electronics,North,Corporate,5,199.5,0.05,947.62,Not Returned
+ORD-1118,2025-08-11,Espresso Maker,Home & Kitchen,West,Home Office,8,249.0,0.05,1892.4,Not Returned
+ORD-1119,2025-10-23,Cotton Hoodie,Apparel,East,Consumer,2,54.0,0.0,108.0,Not Returned
+ORD-1120,2025-04-01,Yoga Mat,Fitness,West,Home Office,5,39.5,0.1,177.75,Not Returned
+ORD-1121,2025-11-23,Air Fryer,Home & Kitchen,South,Corporate,5,129.0,0.0,645.0,Not Returned
+ORD-1122,2025-02-24,Air Fryer,Home & Kitchen,West,Corporate,6,129.0,0.05,735.3,Not Returned
+ORD-1123,2025-10-10,Bluetooth Speaker,Electronics,South,Home Office,8,64.0,0.0,512.0,Not Returned
+ORD-1124,2025-07-27,Wireless Headphones,Electronics,South,Corporate,5,89.99,0.0,449.95,Not Returned
+ORD-1125,2025-07-06,Ergonomic Chair,Home & Kitchen,West,Consumer,8,320.0,0.05,2432.0,Not Returned
+ORD-1126,2025-10-10,Yoga Mat,Fitness,West,Home Office,8,39.5,0.15,268.6,Not Returned
+ORD-1127,2025-11-09,Bluetooth Speaker,Electronics,West,Corporate,8,64.0,0.0,512.0,Not Returned
+ORD-1128,2025-03-01,Running Shoes,Apparel,East,Corporate,1,110.0,0.1,99.0,Returned
+ORD-1129,2025-09-19,Air Fryer,Home & Kitchen,West,Home Office,3,129.0,0.05,367.65,Not Returned
+ORD-1130,2025-07-17,Denim Jacket,Apparel,South,Corporate,8,85.0,0.0,680.0,Not Returned
+ORD-1131,2025-08-02,Running Shoes,Apparel,West,Home Office,3,110.0,0.15,280.5,Not Returned
+ORD-1132,2025-06-03,Cotton Hoodie,Apparel,West,Home Office,5,54.0,0.15,229.5,Not Returned
+ORD-1133,2025-09-06,Yoga Mat,Fitness,East,Home Office,8,39.5,0.15,268.6,Not Returned
+ORD-1134,2025-04-08,Cotton Hoodie,Apparel,South,Home Office,7,54.0,0.05,359.1,Not Returned
+ORD-1135,2025-07-16,Running Shoes,Apparel,East,Consumer,7,110.0,0.0,770.0,Not Returned
+ORD-1136,2025-09-16,Espresso Maker,Home & Kitchen,West,Home Office,3,249.0,0.05,709.65,Returned
+ORD-1137,2025-01-09,Yoga Mat,Fitness,South,Consumer,8,39.5,0.0,316.0,Not Returned
+ORD-1138,2025-05-17,Bluetooth Speaker,Electronics,South,Home Office,3,64.0,0.0,192.0,Not Returned
+ORD-1139,2025-10-02,Cotton Hoodie,Apparel,East,Corporate,2,54.0,0.15,91.8,Not Returned
+ORD-1140,2025-02-06,Espresso Maker,Home & Kitchen,West,Home Office,8,249.0,0.2,1593.6,Returned
+ORD-1141,2025-02-21,Running Shoes,Apparel,East,Corporate,4,110.0,0.1,396.0,Not Returned
+ORD-1142,2025-01-16,Adjustable Dumbbell,Fitness,East,Consumer,8,145.0,0.0,1160.0,Not Returned
+ORD-1143,2025-05-07,Wireless Headphones,Electronics,South,Consumer,5,89.99,0.05,427.45,Not Returned
+ORD-1144,2025-07-16,Ergonomic Chair,Home & Kitchen,South,Home Office,3,320.0,0.0,960.0,Returned
+ORD-1145,2025-08-25,Yoga Mat,Fitness,East,Corporate,3,39.5,0.0,118.5,Not Returned
+ORD-1146,2025-08-16,Denim Jacket,Apparel,East,Corporate,5,85.0,0.1,382.5,Returned
+ORD-1147,2025-06-05,Cotton Hoodie,Apparel,West,Corporate,7,54.0,0.1,340.2,Not Returned
+ORD-1148,2025-10-21,Running Shoes,Apparel,West,Corporate,2,110.0,,220.0,Not Returned
+ORD-1149,2025-07-23,Cotton Hoodie,Apparel,East,Home Office,5,54.0,0.0,270.0,Not Returned
+ORD-1150,2025-05-28,Denim Jacket,Apparel,North,Home Office,1,85.0,0.2,68.0,Not Returned

@@ -1,0 +1,198 @@
+{
+  "industry_id": "manufacturing",
+  "display_name": "Manufacturing & Quality",
+  "demo_tier": "full",
+  "description": "Production output, defect rates, machine downtime, shift performance, and sensor telemetry analytics.",
+  "table_name": "ds_manufacturing_sample",
+  "sample_file": "manufacturing_production.csv",
+  "column_mappings": {
+    "batch_id": {
+      "label": "Batch ID",
+      "description": "Unique synthetic production batch identifier."
+    },
+    "production_date": {
+      "label": "Production Date",
+      "description": "ISO date of the production run."
+    },
+    "production_line": {
+      "label": "Production Line",
+      "description": "Factory line executing the batch (Line A, Line B, Line C)."
+    },
+    "machine": {
+      "label": "Machine",
+      "description": "Equipment unit used (CNC-01, CNC-02, Press-01, Assembly-01, Packer-01)."
+    },
+    "shift": {
+      "label": "Shift",
+      "description": "Work shift (Morning, Afternoon, Night)."
+    },
+    "product": {
+      "label": "Product",
+      "description": "Manufactured component name."
+    },
+    "units_produced": {
+      "label": "Units Produced",
+      "description": "Total units manufactured in the batch."
+    },
+    "defective_units": {
+      "label": "Defective Units",
+      "description": "Units failing quality inspection in the batch."
+    },
+    "downtime_hours": {
+      "label": "Downtime (Hours)",
+      "description": "Unplanned or maintenance machine stoppage duration in hours."
+    },
+    "temperature_c": {
+      "label": "Temperature (°C)",
+      "description": "Average operating temperature during the batch."
+    },
+    "vibration_mm_s": {
+      "label": "Vibration (mm/s)",
+      "description": "Measured machine vibration intensity."
+    },
+    "defect_alert": {
+      "label": "Defect Alert",
+      "description": "Quality threshold status ('High Defect' when defect rate >= 4%, else 'Normal')."
+    }
+  },
+  "data_types": {
+    "batch_id": "TEXT",
+    "production_date": "DATE",
+    "production_line": "TEXT",
+    "machine": "TEXT",
+    "shift": "TEXT",
+    "product": "TEXT",
+    "units_produced": "INTEGER",
+    "defective_units": "INTEGER",
+    "downtime_hours": "REAL",
+    "temperature_c": "REAL",
+    "vibration_mm_s": "REAL",
+    "defect_alert": "TEXT"
+  },
+  "business_glossary": {
+    "Defect Rate (%)": "Percentage of produced units that failed inspection.",
+    "First-Pass Yield (%)": "Percentage of produced units without defects.",
+    "Total Downtime": "Cumulative machine stoppage hours across production runs.",
+    "High Defect Batch": "A batch with defective_units / units_produced >= 4%."
+  },
+  "kpis": [
+    {
+      "id": "total_units",
+      "label": "Total Units Produced",
+      "description": "Cumulative manufactured units",
+      "format": "number",
+      "sql": "SELECT SUM(units_produced) AS value FROM ds_manufacturing_sample"
+    },
+    {
+      "id": "defect_rate_pct",
+      "label": "Defect Rate",
+      "description": "Defective units as a percentage of total output",
+      "format": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(defective_units) / SUM(units_produced), 2) AS value FROM ds_manufacturing_sample"
+    },
+    {
+      "id": "yield_pct",
+      "label": "Production Yield",
+      "description": "Non-defective output percentage",
+      "format": "percent",
+      "sql": "SELECT ROUND(100.0 * (SUM(units_produced) - SUM(defective_units)) / SUM(units_produced), 2) AS value FROM ds_manufacturing_sample"
+    },
+    {
+      "id": "total_downtime",
+      "label": "Total Downtime (hrs)",
+      "description": "Sum of recorded machine downtime hours",
+      "format": "number",
+      "sql": "SELECT ROUND(SUM(COALESCE(downtime_hours, 0)), 2) AS value FROM ds_manufacturing_sample"
+    }
+  ],
+  "suggested_questions": [
+    "Which machine has the highest defect rate and downtime?",
+    "Compare units produced and defective units by production line.",
+    "How does defect rate vary across Morning, Afternoon, and Night shifts?",
+    "Show monthly production output and defect trend.",
+    "What are the average temperature and vibration for High Defect batches?",
+    "Which product has the highest total output?"
+  ],
+  "recommended_charts": [
+    {
+      "id": "defects_by_machine",
+      "title": "Defect Rate by Machine",
+      "chart_type": "bar",
+      "x": "machine",
+      "y": "defect_rate_pct",
+      "aggregation": "SUM(defective_units)/SUM(units_produced)",
+      "description": "Identifies machines contributing most to quality defects."
+    },
+    {
+      "id": "output_by_line",
+      "title": "Output by Production Line",
+      "chart_type": "bar",
+      "x": "production_line",
+      "y": "total_units",
+      "aggregation": "SUM(units_produced)",
+      "description": "Compares throughput across factory lines."
+    },
+    {
+      "id": "monthly_production_trend",
+      "title": "Monthly Production Volume",
+      "chart_type": "line",
+      "x": "month",
+      "y": "total_units",
+      "aggregation": "SUM(units_produced)",
+      "description": "Tracks monthly manufacturing output."
+    },
+    {
+      "id": "sensor_vs_alert",
+      "title": "Temperature vs Vibration by Defect Alert",
+      "chart_type": "scatter",
+      "x": "temperature_c",
+      "y": "vibration_mm_s",
+      "aggregation": "RAW",
+      "description": "Visualizes sensor clusters associated with defect alerts."
+    }
+  ],
+  "fallback_sql_templates": [
+    {
+      "id": "mfg_defects_by_machine",
+      "keywords": ["machine", "defect", "defective", "downtime"],
+      "title": "Defect Rate and Downtime by Machine",
+      "chart_type": "bar",
+      "sql": "SELECT machine, SUM(units_produced) AS total_units, SUM(defective_units) AS total_defects, ROUND(100.0 * SUM(defective_units) / SUM(units_produced), 2) AS defect_rate_pct, ROUND(SUM(COALESCE(downtime_hours, 0)), 2) AS downtime_hours FROM ds_manufacturing_sample GROUP BY machine ORDER BY defect_rate_pct DESC LIMIT 50"
+    },
+    {
+      "id": "mfg_by_line",
+      "keywords": ["line", "production line", "output", "units"],
+      "title": "Production and Defects by Line",
+      "chart_type": "bar",
+      "sql": "SELECT production_line, COUNT(*) AS batches, SUM(units_produced) AS total_units, SUM(defective_units) AS total_defects FROM ds_manufacturing_sample GROUP BY production_line ORDER BY total_units DESC LIMIT 50"
+    },
+    {
+      "id": "mfg_by_shift",
+      "keywords": ["shift", "morning", "afternoon", "night"],
+      "title": "Quality Metrics by Shift",
+      "chart_type": "bar",
+      "sql": "SELECT shift, COUNT(*) AS batches, SUM(units_produced) AS total_units, ROUND(100.0 * SUM(defective_units) / SUM(units_produced), 2) AS defect_rate_pct FROM ds_manufacturing_sample GROUP BY shift ORDER BY defect_rate_pct DESC LIMIT 50"
+    },
+    {
+      "id": "mfg_monthly_trend",
+      "keywords": ["month", "monthly", "trend", "time"],
+      "title": "Monthly Production Trend",
+      "chart_type": "line",
+      "sql": "SELECT SUBSTR(production_date, 1, 7) AS month, SUM(units_produced) AS total_units, SUM(defective_units) AS total_defects FROM ds_manufacturing_sample GROUP BY SUBSTR(production_date, 1, 7) ORDER BY month ASC LIMIT 100"
+    },
+    {
+      "id": "mfg_sensor_alert",
+      "keywords": ["temperature", "vibration", "sensor", "alert"],
+      "title": "Average Sensor Readings by Defect Alert",
+      "chart_type": "bar",
+      "sql": "SELECT defect_alert, COUNT(*) AS batches, ROUND(AVG(temperature_c), 2) AS avg_temp_c, ROUND(AVG(vibration_mm_s), 2) AS avg_vibration FROM ds_manufacturing_sample GROUP BY defect_alert LIMIT 20"
+    },
+    {
+      "id": "mfg_by_product",
+      "keywords": ["product", "products", "component"],
+      "title": "Output by Product",
+      "chart_type": "bar",
+      "sql": "SELECT product, SUM(units_produced) AS total_units, SUM(defective_units) AS total_defects FROM ds_manufacturing_sample GROUP BY product ORDER BY total_units DESC LIMIT 20"
+    }
+  ]
+}

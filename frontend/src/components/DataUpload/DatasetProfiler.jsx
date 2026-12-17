@@ -1,143 +1,174 @@
-import { AlertTriangle, CheckCircle2, Database, Table2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Columns3,
+  CopyCheck,
+  Database,
+  Rows3,
+  ShieldCheck,
+  Table2,
+} from 'lucide-react';
+import DataTable from '../common/DataTable';
+import EmptyState from '../common/EmptyState';
+import SectionHeader from '../common/SectionHeader';
+import StatCard from '../common/StatCard';
+import StatusBadge from '../common/StatusBadge';
 
 export default function DatasetProfiler({ profile }) {
   if (!profile) {
     return (
-      <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-6 text-center">
-        <Database className="mb-2 h-8 w-8 text-slate-500" />
-        <p className="text-sm font-medium text-slate-300">No dataset selected</p>
-        <p className="mt-1 text-xs text-slate-500">
-          Upload a CSV or Excel file above, or pick an existing dataset from the sidebar.
-        </p>
-      </div>
+      <EmptyState
+        icon={Database}
+        title="No dataset selected"
+        description="Upload a CSV or Excel file above, load an industry sample dataset, or pick an existing dataset from the list."
+      />
     );
   }
 
   const { quality, columns: schema, preview_rows: previewRows } = profile;
+  const uploadedAt = profile.created_at
+    ? new Date(profile.created_at).toLocaleString()
+    : '—';
+
+  const schemaColumns = [
+    {
+      key: 'name',
+      label: 'SQL Column',
+      render: (val) => <span className="font-mono font-medium text-indigo-600">{val}</span>,
+    },
+    {
+      key: 'original_name',
+      label: 'Original Header',
+      render: (val) => <span className="text-slate-600">{val}</span>,
+    },
+    {
+      key: 'sql_type',
+      label: 'SQLite Type',
+      render: (val) => (
+        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+          {val}
+        </span>
+      ),
+    },
+    {
+      key: 'null_count',
+      label: 'Missing Values',
+      render: (_, row) => (
+        <span className={row.null_count > 0 ? 'font-medium text-amber-700' : 'text-slate-600'}>
+          {row.null_count} ({row.null_pct}%)
+        </span>
+      ),
+    },
+    { key: 'unique_count', label: 'Unique Values' },
+    {
+      key: 'sample_values',
+      label: 'Sample Values',
+      render: (val) => (
+        <span className="text-slate-500">{val?.length > 0 ? val.join(', ') : '—'}</span>
+      ),
+    },
+  ];
+
+  const previewColumns = schema.map((col) => ({
+    key: col.name,
+    label: col.name,
+  }));
 
   return (
-    <div className="space-y-5">
-      {/* Summary Header & Quality Cards */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-semibold text-white">{profile.display_name}</h2>
-            <p className="text-xs text-slate-400">
-              Table: <code className="text-indigo-300">{profile.table_name}</code> · File:{' '}
-              {profile.original_filename}
+    <div className="space-y-6">
+      {/* Dataset Summary & Quality Indicators */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-semibold text-slate-900">{profile.display_name}</h2>
+              <StatusBadge tone={profile.is_sample ? 'violet' : 'indigo'}>
+                {profile.is_sample ? 'Sample Dataset' : 'Uploaded Dataset'}
+              </StatusBadge>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              Table: <code className="rounded bg-slate-100 px-1.5 py-0.5 text-indigo-700">{profile.table_name}</code> · File:{' '}
+              {profile.original_filename} · Loaded: {uploadedAt}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/70 px-3 py-1 text-xs font-medium text-emerald-300 border border-emerald-800/70">
+
+          <StatusBadge tone="success">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Validated & Stored (analytics_data.db)
-          </span>
+            Validated & Stored
+          </StatusBadge>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <MetricCard label="Rows" value={quality.row_count.toLocaleString()} />
-          <MetricCard label="Columns" value={quality.col_count} />
-          <MetricCard label="Completeness" value={`${quality.completeness_pct}%`} />
-          <MetricCard label="Duplicate Rows" value={quality.duplicate_rows} />
+          <StatCard
+            label="Total Rows"
+            value={quality.row_count.toLocaleString()}
+            icon={Rows3}
+            accent="indigo"
+          />
+          <StatCard
+            label="Total Columns"
+            value={quality.col_count}
+            icon={Columns3}
+            accent="violet"
+          />
+          <StatCard
+            label="Completeness"
+            value={`${quality.completeness_pct}%`}
+            subtext={`${quality.total_nulls} missing cell(s)`}
+            icon={ShieldCheck}
+            accent="emerald"
+          />
+          <StatCard
+            label="Duplicate Rows"
+            value={quality.duplicate_rows}
+            icon={CopyCheck}
+            accent="slate"
+          />
         </div>
 
         {quality.warnings?.length > 0 && (
-          <div className="mt-4 rounded-lg border border-amber-800/70 bg-amber-950/40 p-3">
-            <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5">
+            <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-800">
               <AlertTriangle className="h-4 w-4" />
-              Data Quality Notes
+              Data Quality Warnings
             </div>
-            <ul className="list-inside list-disc space-y-0.5 text-xs text-amber-200/90">
-              {quality.warnings.map((w, idx) => (
-                <li key={idx}>{w}</li>
+            <ul className="list-inside list-disc space-y-0.5 text-xs text-amber-800/90">
+              {quality.warnings.map((warning, idx) => (
+                <li key={idx}>{warning}</li>
               ))}
             </ul>
           </div>
         )}
       </div>
 
-      {/* Sanitized Schema Table */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-        <h3 className="mb-3 text-sm font-semibold text-white">Sanitized Schema & Column Profile</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-slate-400">
-              <tr>
-                <th className="py-2 pr-4 font-medium">SQL Column</th>
-                <th className="py-2 pr-4 font-medium">Original Header</th>
-                <th className="py-2 pr-4 font-medium">SQLite Type</th>
-                <th className="py-2 pr-4 font-medium">Nulls</th>
-                <th className="py-2 pr-4 font-medium">Unique</th>
-                <th className="py-2 font-medium">Sample Values</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/70 text-slate-300">
-              {schema.map((col) => (
-                <tr key={col.name}>
-                  <td className="py-2 pr-4 font-mono text-indigo-300">{col.name}</td>
-                  <td className="py-2 pr-4 text-slate-400">{col.original_name}</td>
-                  <td className="py-2 pr-4">
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-200">
-                      {col.sql_type}
-                    </span>
-                  </td>
-                  <td className="py-2 pr-4">
-                    {col.null_count} ({col.null_pct}%)
-                  </td>
-                  <td className="py-2 pr-4">{col.unique_count}</td>
-                  <td className="py-2 text-slate-400">
-                    {col.sample_values.length > 0 ? col.sample_values.join(', ') : '—'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Schema & Column Profile */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+        <SectionHeader
+          title="Sanitized Schema & Column Profile"
+          subtitle="Normalized SQLite column identifiers, inferred types, null rates, and sample values"
+        />
+        <DataTable columns={schemaColumns} rows={schema} maxHeightClass="max-h-80" />
       </div>
 
-      {/* Data Preview Table */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-        <div className="mb-3 flex items-center gap-2">
-          <Table2 className="h-4 w-4 text-indigo-400" />
-          <h3 className="text-sm font-semibold text-white">
-            Data Preview (First {previewRows.length} Rows · Read-Only Query)
-          </h3>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-slate-400">
-              <tr>
-                {schema.map((col) => (
-                  <th key={col.name} className="whitespace-nowrap py-2 pr-4 font-mono font-medium">
-                    {col.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/70 text-slate-300">
-              {previewRows.map((row, rIdx) => (
-                <tr key={rIdx}>
-                  {schema.map((col) => (
-                    <td key={col.name} className="whitespace-nowrap py-2 pr-4">
-                      {row[col.name] === null || row[col.name] === undefined
-                        ? '—'
-                        : String(row[col.name])}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Data Preview */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+        <SectionHeader
+          title={`Data Preview (First ${previewRows.length} Rows)`}
+          subtitle="Queried from analytics_data.db using a strict read-only SQLite connection"
+          right={
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+              <Table2 className="h-3.5 w-3.5 text-indigo-500" />
+              Read-Only
+            </span>
+          }
+        />
+        <DataTable
+          columns={previewColumns}
+          rows={previewRows}
+          monoHeaders
+          emptyText="No preview rows available."
+        />
       </div>
-    </div>
-  );
-}
-
-function MetricCard({ label, value }) {
-  return (
-    <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-      <p className="text-xs text-slate-400">{label}</p>
-      <p className="mt-1 text-lg font-semibold text-white">{value}</p>
     </div>
   );
 }

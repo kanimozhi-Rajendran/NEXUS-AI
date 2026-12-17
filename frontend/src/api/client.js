@@ -13,6 +13,18 @@ export async function fetchHealth() {
   return handleResponse(res);
 }
 
+export async function fetchIndustries() {
+  const res = await fetch(`${API_BASE}/industries`);
+  return handleResponse(res);
+}
+
+export async function loadSampleDataset(industryId) {
+  const res = await fetch(`${API_BASE}/industries/${encodeURIComponent(industryId)}/load-sample`, {
+    method: 'POST',
+  });
+  return handleResponse(res);
+}
+
 export async function fetchDatasets(industryId = '') {
   const query = industryId ? `?industry_id=${encodeURIComponent(industryId)}` : '';
   const res = await fetch(`${API_BASE}/datasets${query}`);

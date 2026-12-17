@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from app.config import settings
+from app.db.analytics_db import validate_table_identifier
 
 
 class DatasetValidationError(ValueError):
@@ -209,7 +210,12 @@ def build_profile(
 
 
 def prepare_dataset_payload(
-    filename: str, content: bytes, industry_id: str, display_name: str | None = None
+    filename: str,
+    content: bytes,
+    industry_id: str,
+    display_name: str | None = None,
+    table_name_override: str | None = None,
+    is_sample: bool = False,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Validate, clean, profile, and package an uploaded dataset for storage."""
     if industry_id not in settings.supported_industries:
@@ -225,7 +231,14 @@ def prepare_dataset_payload(
     schema_cols, quality = build_profile(clean_df, col_map)
 
     dataset_id = uuid.uuid4().hex[:12]
-    table_name = f"ds_{industry_id}_{dataset_id[:8]}"
+    if table_name_override:
+        try:
+            table_name = validate_table_identifier(table_name_override)
+        except ValueError as exc:
+            raise DatasetValidationError(f"Invalid table name '{table_name_override}'.") from exc
+    else:
+        table_name = f"ds_{industry_id}_{dataset_id[:8]}"
+
     label = (display_name or Path(filename).stem).strip() or f"Dataset {dataset_id[:6]}"
 
     record = {
@@ -238,7 +251,7 @@ def prepare_dataset_payload(
         "col_count": quality["col_count"],
         "columns": schema_cols,
         "quality": quality,
-        "is_sample": False,
+        "is_sample": is_sample,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     return clean_df, record

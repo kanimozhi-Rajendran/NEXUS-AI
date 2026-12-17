@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { UploadCloud, FileSpreadsheet, AlertCircle } from 'lucide-react';
+import { AlertCircle, FileSpreadsheet, UploadCloud } from 'lucide-react';
+import StatusBadge from '../common/StatusBadge';
 
 export default function UploadPanel({ activeIndustry, onUpload, isUploading }) {
   const fileInputRef = useRef(null);
@@ -38,18 +39,17 @@ export default function UploadPanel({ activeIndustry, onUpload, isUploading }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 shadow-sm"
+      className="rounded-xl border border-slate-200/80 bg-slate-50/40 p-4"
     >
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-white">Upload Business Dataset</h2>
-          <p className="text-xs text-slate-400">
-            Target industry: <span className="font-medium capitalize text-indigo-400">{activeIndustry}</span>
+          <h4 className="text-sm font-semibold text-slate-900">2. Upload CSV or Excel File</h4>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Target industry:{' '}
+            <span className="font-semibold capitalize text-blue-600">{activeIndustry}</span>
           </p>
         </div>
-        <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-slate-300">
-          CSV / XLSX · Max 25 MB
-        </span>
+        <StatusBadge tone="blue">CSV / XLSX &middot; Max 25 MB</StatusBadge>
       </div>
 
       <div
@@ -64,10 +64,10 @@ export default function UploadPanel({ activeIndustry, onUpload, isUploading }) {
           handleFileSelect(e.dataTransfer.files?.[0]);
         }}
         onClick={() => fileInputRef.current?.click()}
-        className={`cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition ${
+        className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition ${
           isDragging
-            ? 'border-indigo-400 bg-indigo-950/30'
-            : 'border-slate-700 bg-slate-950/50 hover:border-slate-500'
+            ? 'border-indigo-500 bg-indigo-50/70'
+            : 'border-slate-300 bg-slate-50/70 hover:border-indigo-400 hover:bg-slate-50'
         }`}
       >
         <input
@@ -79,20 +79,24 @@ export default function UploadPanel({ activeIndustry, onUpload, isUploading }) {
         />
         {selectedFile ? (
           <div className="flex flex-col items-center gap-1.5">
-            <FileSpreadsheet className="h-8 w-8 text-emerald-400" />
-            <p className="text-sm font-medium text-white">{selectedFile.name}</p>
-            <p className="text-xs text-slate-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+              <FileSpreadsheet className="h-5 w-5" />
+            </div>
+            <p className="text-sm font-medium text-slate-900">{selectedFile.name}</p>
+            <p className="text-xs text-slate-500">
               {(selectedFile.size / 1024).toFixed(1)} KB · Click to change file
             </p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1.5">
-            <UploadCloud className="h-8 w-8 text-indigo-400" />
-            <p className="text-sm font-medium text-slate-200">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+              <UploadCloud className="h-5 w-5" />
+            </div>
+            <p className="text-sm font-medium text-slate-800">
               Drag & drop a dataset here, or click to browse
             </p>
-            <p className="text-xs text-slate-400">
-              Columns are automatically sanitized and profiled in SQLite
+            <p className="text-xs text-slate-500">
+              Headers are sanitized to SQL-safe identifiers and profiled in SQLite
             </p>
           </div>
         )}
@@ -104,19 +108,19 @@ export default function UploadPanel({ activeIndustry, onUpload, isUploading }) {
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           placeholder="Optional dataset label (e.g., Q4 Store Sales)"
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
         />
         <button
           type="submit"
           disabled={isUploading || !selectedFile}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isUploading ? 'Validating & Loading...' : 'Upload & Profile'}
         </button>
       </div>
 
       {localError && (
-        <div className="mt-3 flex items-center gap-2 rounded-lg border border-rose-800 bg-rose-950/50 px-3 py-2 text-xs text-rose-300">
+        <div className="mt-3 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{localError}</span>
         </div>

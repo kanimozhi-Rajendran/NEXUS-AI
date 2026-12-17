@@ -1,0 +1,133 @@
+{
+  "industry_id": "healthcare",
+  "display_name": "Healthcare Operations",
+  "demo_tier": "sample",
+  "description": "Hospital visit throughput, waiting times, length of stay, billing, and readmission analytics using synthetic records.",
+  "table_name": "ds_healthcare_sample",
+  "sample_file": "healthcare_patients.csv",
+  "column_mappings": {
+    "visit_id": {
+      "label": "Visit ID",
+      "description": "Synthetic hospital encounter identifier."
+    },
+    "department": {
+      "label": "Department",
+      "description": "Clinical department handling the visit."
+    },
+    "age_group": {
+      "label": "Age Group",
+      "description": "Anonymized patient age bracket."
+    },
+    "admission_date": {
+      "label": "Admission Date",
+      "description": "ISO date of admission."
+    },
+    "discharge_date": {
+      "label": "Discharge Date",
+      "description": "ISO date of discharge."
+    },
+    "waiting_time_mins": {
+      "label": "Waiting Time (mins)",
+      "description": "Minutes waited prior to clinical evaluation."
+    },
+    "length_of_stay_days": {
+      "label": "Length of Stay (days)",
+      "description": "Duration of inpatient stay in days."
+    },
+    "billing_amount": {
+      "label": "Billing Amount",
+      "description": "Synthetic encounter charge amount."
+    },
+    "readmission_status": {
+      "label": "Readmission Status",
+      "description": "Indicates Readmitted vs Not Readmitted within 30 days."
+    }
+  },
+  "data_types": {
+    "visit_id": "TEXT",
+    "department": "TEXT",
+    "age_group": "TEXT",
+    "admission_date": "DATE",
+    "discharge_date": "DATE",
+    "waiting_time_mins": "REAL",
+    "length_of_stay_days": "INTEGER",
+    "billing_amount": "REAL",
+    "readmission_status": "TEXT"
+  },
+  "business_glossary": {
+    "Average Length of Stay (ALOS)": "Mean inpatient stay duration in days.",
+    "Readmission Rate": "Percentage of visits resulting in a 30-day readmission.",
+    "Average Wait Time": "Mean waiting time in minutes before triage/care."
+  },
+  "kpis": [
+    {
+      "id": "total_visits",
+      "label": "Total Visits",
+      "description": "Number of synthetic encounters",
+      "format": "number",
+      "sql": "SELECT COUNT(*) AS value FROM ds_healthcare_sample"
+    },
+    {
+      "id": "avg_los",
+      "label": "Avg Length of Stay (days)",
+      "description": "Mean inpatient stay duration",
+      "format": "number",
+      "sql": "SELECT ROUND(AVG(length_of_stay_days), 2) AS value FROM ds_healthcare_sample"
+    },
+    {
+      "id": "readmission_rate_pct",
+      "label": "Readmission Rate",
+      "description": "Percentage of Readmitted encounters",
+      "format": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN readmission_status = 'Readmitted' THEN 1 ELSE 0 END) / COUNT(*), 2) AS value FROM ds_healthcare_sample"
+    },
+    {
+      "id": "avg_wait_mins",
+      "label": "Avg Wait Time (mins)",
+      "description": "Mean patient waiting time",
+      "format": "number",
+      "sql": "SELECT ROUND(AVG(waiting_time_mins), 1) AS value FROM ds_healthcare_sample"
+    }
+  ],
+  "suggested_questions": [
+    "Which department has the longest average waiting time?",
+    "Compare total visits and average billing amount by department.",
+    "What is the readmission rate by age group?"
+  ],
+  "recommended_charts": [
+    {
+      "id": "visits_by_department",
+      "title": "Visits & Billing by Department",
+      "chart_type": "bar",
+      "x": "department",
+      "y": "visit_count",
+      "aggregation": "COUNT",
+      "description": "Compares patient volume across hospital departments."
+    },
+    {
+      "id": "readmission_by_age",
+      "title": "Readmissions by Age Group",
+      "chart_type": "bar",
+      "x": "age_group",
+      "y": "readmitted_count",
+      "aggregation": "COUNT",
+      "description": "Shows readmission concentration across age brackets."
+    }
+  ],
+  "fallback_sql_templates": [
+    {
+      "id": "hc_by_department",
+      "keywords": ["department", "billing", "wait", "visits"],
+      "title": "Department Summary",
+      "chart_type": "bar",
+      "sql": "SELECT department, COUNT(*) AS visits, ROUND(AVG(waiting_time_mins), 1) AS avg_wait_mins, ROUND(AVG(length_of_stay_days), 2) AS avg_los_days, ROUND(AVG(billing_amount), 2) AS avg_billing FROM ds_healthcare_sample GROUP BY department ORDER BY visits DESC LIMIT 50"
+    },
+    {
+      "id": "hc_readmission_age",
+      "keywords": ["readmission", "readmitted", "age"],
+      "title": "Readmission Rate by Age Group",
+      "chart_type": "bar",
+      "sql": "SELECT age_group, COUNT(*) AS visits, SUM(CASE WHEN readmission_status = 'Readmitted' THEN 1 ELSE 0 END) AS readmitted_count, ROUND(100.0 * SUM(CASE WHEN readmission_status = 'Readmitted' THEN 1 ELSE 0 END) / COUNT(*), 2) AS readmission_pct FROM ds_healthcare_sample GROUP BY age_group ORDER BY readmission_pct DESC LIMIT 20"
+    }
+  ]
+}

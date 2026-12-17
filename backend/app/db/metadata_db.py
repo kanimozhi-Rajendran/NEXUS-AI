@@ -112,6 +112,17 @@ def get_dataset(dataset_id: str, db_path: Path | None = None) -> dict[str, Any] 
         return _row_to_dataset(row) if row else None
 
 
+def get_dataset_by_table_name(
+    table_name: str, db_path: Path | None = None
+) -> dict[str, Any] | None:
+    """Fetch a single dataset record by its analytical table name."""
+    with _connect(db_path) as conn:
+        row = conn.execute(
+            "SELECT * FROM datasets WHERE table_name = ?", (table_name,)
+        ).fetchone()
+        return _row_to_dataset(row) if row else None
+
+
 def delete_dataset_record(dataset_id: str, db_path: Path | None = None) -> bool:
     """Delete a dataset metadata row. Returns True if a row was removed."""
     with _connect(db_path) as conn:

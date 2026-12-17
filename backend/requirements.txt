@@ -7,6 +7,12 @@ pandas>=2.2.3
 numpy>=2.1.0
 openpyxl>=3.1.5
 
+# Phase 2: SQL Security
+sqlglot>=25.0.0
+
+# Phase 3: AI Agent Orchestration
+langgraph>=0.2.50
+
 # Testing
 pytest>=8.3.0
 httpx>=0.28.0

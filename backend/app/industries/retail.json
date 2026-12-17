@@ -1,0 +1,193 @@
+{
+  "industry_id": "retail",
+  "display_name": "Retail & E-Commerce",
+  "demo_tier": "full",
+  "description": "Sales performance, category mix, regional revenue, discounting, and product return analytics.",
+  "table_name": "ds_retail_sample",
+  "sample_file": "retail_sales.csv",
+  "column_mappings": {
+    "order_id": {
+      "label": "Order ID",
+      "description": "Unique synthetic order identifier."
+    },
+    "order_date": {
+      "label": "Order Date",
+      "description": "ISO date when the order was placed."
+    },
+    "product": {
+      "label": "Product",
+      "description": "Item name purchased in the order."
+    },
+    "category": {
+      "label": "Category",
+      "description": "Merchandise category (Electronics, Apparel, Home & Kitchen, Fitness)."
+    },
+    "region": {
+      "label": "Region",
+      "description": "Geographic sales region (North, South, East, West)."
+    },
+    "customer_segment": {
+      "label": "Customer Segment",
+      "description": "Buyer tier (Consumer, Corporate, Home Office)."
+    },
+    "quantity": {
+      "label": "Quantity",
+      "description": "Number of units sold in the order."
+    },
+    "unit_price": {
+      "label": "Unit Price",
+      "description": "List price per unit before discount."
+    },
+    "discount_pct": {
+      "label": "Discount %",
+      "description": "Fractional discount applied to the order (0.00 to 0.25)."
+    },
+    "sales": {
+      "label": "Net Sales",
+      "description": "Net revenue after discount (quantity * unit_price * (1 - discount_pct))."
+    },
+    "return_status": {
+      "label": "Return Status",
+      "description": "Indicates whether the order was Returned or Not Returned."
+    }
+  },
+  "data_types": {
+    "order_id": "TEXT",
+    "order_date": "DATE",
+    "product": "TEXT",
+    "category": "TEXT",
+    "region": "TEXT",
+    "customer_segment": "TEXT",
+    "quantity": "INTEGER",
+    "unit_price": "REAL",
+    "discount_pct": "REAL",
+    "sales": "REAL",
+    "return_status": "TEXT"
+  },
+  "business_glossary": {
+    "Total Revenue": "Sum of net sales across all orders.",
+    "Average Order Value (AOV)": "Mean net sales value per order.",
+    "Return Rate": "Percentage of orders where return_status equals 'Returned'.",
+    "Units Sold": "Total quantity of items ordered."
+  },
+  "kpis": [
+    {
+      "id": "total_revenue",
+      "label": "Total Revenue",
+      "description": "Total net sales across all orders",
+      "format": "currency",
+      "sql": "SELECT ROUND(SUM(sales), 2) AS value FROM ds_retail_sample"
+    },
+    {
+      "id": "total_orders",
+      "label": "Total Orders",
+      "description": "Count of order records",
+      "format": "number",
+      "sql": "SELECT COUNT(*) AS value FROM ds_retail_sample"
+    },
+    {
+      "id": "avg_order_value",
+      "label": "Average Order Value",
+      "description": "Mean sales per order",
+      "format": "currency",
+      "sql": "SELECT ROUND(AVG(sales), 2) AS value FROM ds_retail_sample"
+    },
+    {
+      "id": "return_rate_pct",
+      "label": "Return Rate",
+      "description": "Share of orders marked as Returned",
+      "format": "percent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN return_status = 'Returned' THEN 1 ELSE 0 END) / COUNT(*), 2) AS value FROM ds_retail_sample"
+    }
+  ],
+  "suggested_questions": [
+    "What is the total sales revenue by category?",
+    "Which region generates the highest revenue and order volume?",
+    "Show monthly sales trend over time.",
+    "Which products have the highest return counts?",
+    "Compare average order value across customer segments.",
+    "How do discount levels relate to total sales?"
+  ],
+  "recommended_charts": [
+    {
+      "id": "sales_by_category",
+      "title": "Revenue by Category",
+      "chart_type": "bar",
+      "x": "category",
+      "y": "total_sales",
+      "aggregation": "SUM(sales)",
+      "description": "Compares net sales across merchandise categories."
+    },
+    {
+      "id": "monthly_sales_trend",
+      "title": "Monthly Sales Trend",
+      "chart_type": "line",
+      "x": "month",
+      "y": "total_sales",
+      "aggregation": "SUM(sales)",
+      "description": "Tracks monthly revenue trajectory."
+    },
+    {
+      "id": "sales_by_region",
+      "title": "Revenue Share by Region",
+      "chart_type": "pie",
+      "x": "region",
+      "y": "total_sales",
+      "aggregation": "SUM(sales)",
+      "description": "Shows regional contribution to revenue."
+    },
+    {
+      "id": "returns_by_category",
+      "title": "Returns by Category",
+      "chart_type": "bar",
+      "x": "category",
+      "y": "returned_orders",
+      "aggregation": "COUNT",
+      "description": "Highlights categories driving product returns."
+    }
+  ],
+  "fallback_sql_templates": [
+    {
+      "id": "retail_sales_by_category",
+      "keywords": ["category", "categories", "sales", "revenue"],
+      "title": "Sales and Orders by Category",
+      "chart_type": "bar",
+      "sql": "SELECT category, COUNT(*) AS order_count, ROUND(SUM(sales), 2) AS total_sales, ROUND(AVG(sales), 2) AS avg_sales FROM ds_retail_sample GROUP BY category ORDER BY total_sales DESC LIMIT 50"
+    },
+    {
+      "id": "retail_sales_by_region",
+      "keywords": ["region", "regional", "area", "geography"],
+      "title": "Revenue by Region",
+      "chart_type": "bar",
+      "sql": "SELECT region, COUNT(*) AS order_count, ROUND(SUM(sales), 2) AS total_sales FROM ds_retail_sample GROUP BY region ORDER BY total_sales DESC LIMIT 50"
+    },
+    {
+      "id": "retail_monthly_trend",
+      "keywords": ["month", "monthly", "trend", "time", "over time"],
+      "title": "Monthly Sales Trend",
+      "chart_type": "line",
+      "sql": "SELECT SUBSTR(order_date, 1, 7) AS month, COUNT(*) AS order_count, ROUND(SUM(sales), 2) AS total_sales FROM ds_retail_sample GROUP BY SUBSTR(order_date, 1, 7) ORDER BY month ASC LIMIT 100"
+    },
+    {
+      "id": "retail_returns_by_product",
+      "keywords": ["return", "returned", "returns", "refund"],
+      "title": "Returns by Product",
+      "chart_type": "bar",
+      "sql": "SELECT product, COUNT(*) AS total_orders, SUM(CASE WHEN return_status = 'Returned' THEN 1 ELSE 0 END) AS returned_orders FROM ds_retail_sample GROUP BY product ORDER BY returned_orders DESC LIMIT 20"
+    },
+    {
+      "id": "retail_segment_aov",
+      "keywords": ["segment", "customer", "aov", "average"],
+      "title": "Average Order Value by Customer Segment",
+      "chart_type": "bar",
+      "sql": "SELECT customer_segment, COUNT(*) AS order_count, ROUND(AVG(sales), 2) AS avg_order_value, ROUND(SUM(sales), 2) AS total_sales FROM ds_retail_sample GROUP BY customer_segment ORDER BY total_sales DESC LIMIT 50"
+    },
+    {
+      "id": "retail_top_products",
+      "keywords": ["top", "product", "products", "best"],
+      "title": "Top Products by Revenue",
+      "chart_type": "bar",
+      "sql": "SELECT product, SUM(quantity) AS units_sold, ROUND(SUM(sales), 2) AS total_sales FROM ds_retail_sample GROUP BY product ORDER BY total_sales DESC LIMIT 15"
+    }
+  ]
+}

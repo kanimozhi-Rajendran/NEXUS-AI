@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.db.analytics_db import init_analytics_db
 from app.db.metadata_db import init_metadata_db
-from app.routers import datasets, health
+from app.routers import datasets, health, industries
 
 
 @asynccontextmanager
@@ -36,3 +36,4 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(datasets.router)
+app.include_router(industries.router)
